@@ -70,13 +70,14 @@ class SettingsActivity : Activity() {
             "Bawaan ROM",
             "Emphasized (halus, cepat di awal)",
             "Fast-out-slow-in",
-            "Decelerate"
+            "Decelerate",
+            "iOS-like (mirip iPhone)"
         )
         val group = RadioGroup(this)
         names.forEachIndexed { i, n ->
             group.addView(RadioButton(this).apply { text = n; id = 100 + i })
         }
-        group.check(100 + prefs.getInt("interp", 1))
+        group.check(100 + prefs.getInt("interp", 4))
         group.setOnCheckedChangeListener { _, id ->
             prefs.edit().putInt("interp", id - 100).apply()
         }
@@ -85,7 +86,7 @@ class SettingsActivity : Activity() {
         root.addView(Button(this).apply {
             text = "Reset ke bawaan modul"
             setOnClickListener {
-                prefs.edit().putInt("scale_pct", 100).putInt("interp", 1).apply()
+                prefs.edit().putInt("scale_pct", 100).putInt("interp", 4).apply()
                 recreate()
             }
         })

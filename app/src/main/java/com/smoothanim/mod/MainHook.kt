@@ -39,10 +39,11 @@ class MainHook : IXposedHookLoadPackage {
     }
 
     private fun interpolator(): Interpolator? {
-        return when (prefs.getInt("interp", 1)) {
+        return when (prefs.getInt("interp", 4)) {
             1 -> PathInterpolator(0.05f, 0.7f, 0.1f, 1f)   // emphasized decelerate
             2 -> PathInterpolator(0.4f, 0f, 0.2f, 1f)      // fast-out-slow-in
             3 -> DecelerateInterpolator(1.8f)
+            4 -> PathInterpolator(0.32f, 0.72f, 0f, 1f)    // mirip iOS
             else -> null                                    // bawaan ROM
         }
     }
