@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Smooth Anim</string>
+    <string name="module_desc">Atur kecepatan dan kurva animasi buka/tutup/back aplikasi</string>
+</resources>
